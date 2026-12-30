@@ -44,13 +44,14 @@ function mimeForExtension(ext: string): string {
     jpeg: "image/jpeg",
     png: "image/png",
     webp: "image/webp",
+    gif: "image/gif",
   };
   return map[ext] || "application/octet-stream";
 }
 
 const supportedExtensions = new Set([
   "pdf", "doc", "docx", "ppt", "pptx", "txt", "md", "rtf", "odt", "odp",
-  "xls", "xlsx", "csv", "tsv", "html", "htm", "json", "xml", "jpg", "jpeg", "png", "webp",
+  "xls", "xlsx", "csv", "tsv", "html", "htm", "json", "xml", "jpg", "jpeg", "png", "webp", "gif",
 ]);
 
 const quizSchema = {
@@ -95,7 +96,7 @@ Deno.serve(async (req: Request) => {
     const body = await req.json();
     const materialId = String(body.material_id || "");
     const requestedCount = Number(body.question_count || 10);
-    const count = Math.min(40, Math.max(5, Math.floor(requestedCount)));
+    const count = Math.min(40, Math.max(1, Math.floor(requestedCount)));
     const questionTypes = Array.isArray(body.question_types) ? body.question_types : ["multiple", "truefalse"];
     const difficulty = String(body.difficulty || "Mixto").slice(0, 80);
     const language = String(body.language || "Automático — según el idioma de origen").slice(0, 80);
@@ -146,10 +147,10 @@ Deno.serve(async (req: Request) => {
 
       const bytes = new Uint8Array(await blob.arrayBuffer());
       const base64 = bytesToBase64(bytes);
-      const mime = material.mime_type || blob.type || mimeForExtension(ext);
+      const mime = material.mime_type && material.mime_type !== "application/octet-stream" ? material.mime_type : (mimeForExtension(ext) !== "application/octet-stream" ? mimeForExtension(ext) : (blob.type || "application/octet-stream"));
       const dataUrl = "data:" + mime + ";base64," + base64;
 
-      if (["jpg", "jpeg", "png", "webp"].includes(ext)) {
+      if (["jpg", "jpeg", "png", "webp", "gif"].includes(ext)) {
         contentPart = { type: "input_image", image_url: dataUrl, detail: "high" };
       } else {
         contentPart = { type: "input_file", filename: fileName, file_data: dataUrl, ...(ext === "pdf" ? { detail: "high" } : {}) };
@@ -202,7 +203,7 @@ REGLAS DE CALIDAD:
             schema: quizSchema,
           },
         },
-        max_output_tokens: Math.min(12000, 900 + count * 300),
+        max_output_tokens: Math.min(15000, 900 + count * 300),
       }),
     });
 
@@ -236,6 +237,7 @@ REGLAS DE CALIDAD:
       if (!Array.isArray(q.options) || q.options.length !== expected) {
         throw new Error("La pregunta " + (index + 1) + " no tiene el número correcto de alternativas.");
       }
+      if (!kindInstructions.includes(q.kind)) throw new Error("La pregunta " + (index + 1) + " no respeta los tipos seleccionados.");
       if (!Number.isInteger(q.correct_index) || q.correct_index < 0 || q.correct_index >= expected) {
         throw new Error("La pregunta " + (index + 1) + " no tiene una respuesta válida.");
       }
