@@ -81,8 +81,8 @@
         <div id="sourceFiles" class="source-panel">
           <p class="muted small">De los apuntes que ya añadiste</p>
           <div id="fileList" class="file-list"><div class="file-row"><span>📊 &nbsp; Semana 1. Célula, tejido, homeostasis.pptx<br><small class="muted">Morfología y Fisiología Clínica · material inicial</small></span><span class="pill">Añadido</span></div></div>
-          <label class="dropzone" for="fileInput"><span style="font-size:28px">⇧</span><b>Añadir otros archivos</b><span>Arrastra y suelta aquí o haz clic para buscar</span><small>PDF, PPT, PPTX, DOC, DOCX, TXT, XLSX, CSV, JPG, PNG, WebP · Máximo 5 archivos por selección · 20 MB por archivo</small></label>
-          <input id="fileInput" type="file" multiple accept=".pdf,.ppt,.pptx,.doc,.docx,.txt,.md,.rtf,.odt,.odp,.xls,.xlsx,.csv,.tsv,.html,.json,.jpg,.jpeg,.png,.webp">
+          <label class="dropzone" for="fileInput"><span style="font-size:28px">⇧</span><b>Añadir otros archivos</b><span>Arrastra y suelta aquí o haz clic para buscar</span><small>PDF, PPT, PPTX, DOC, DOCX, XLS, XLSX, CSV, TXT, MD, RTF, ODT, ODP, HTML, JSON, XML, JPG, PNG, WebP · Máximo 5 archivos · 20 MB cada uno</small></label>
+          <input id="fileInput" type="file" multiple accept=".pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx,.csv,.tsv,.txt,.md,.rtf,.odt,.odp,.html,.htm,.json,.xml,.jpg,.jpeg,.png,.webp">
           <p class="muted small">Los materiales se guardan en tu espacio privado. Después podrás generar cuestionarios con IA usando el contenido del documento.</p>
         </div>
         <div id="sourceText" class="source-panel" hidden>
@@ -111,10 +111,10 @@
         <div class="type-grid">
           <label class="type-option"><input type="checkbox" checked value="multiple"><span>☷</span><b>Opción múltiple</b><small>Elige entre A, B, C, D</small></label>
           <label class="type-option"><input type="checkbox" checked value="truefalse"><span>◉</span><b>Verdadero/Falso</b><small>Decide si es correcto</small></label>
-          <label class="type-option"><input type="checkbox" value="short"><span>✎</span><b>Respuesta corta</b><small>Escribe tu respuesta</small></label>
-          <label class="type-option"><input type="checkbox" value="blank"><span>⌁</span><b>Completar espacio</b><small>Completa la frase</small></label>
+          <label class="type-option"><input type="checkbox" value="short" disabled><span>✎</span><b>Respuesta corta</b><small>Próximamente</small></label>
+          <label class="type-option"><input type="checkbox" value="blank" disabled><span>⌁</span><b>Completar espacio</b><small>Próximamente</small></label>
           <label class="type-option"><input type="checkbox" value="clinical"><span>✚</span><b>Casos clínicos</b><small>Aplica el razonamiento médico</small></label>
-          <label class="type-option"><input type="checkbox" value="matching"><span>⇄</span><b>Relacionar conceptos</b><small>Une términos y definiciones</small></label>
+          <label class="type-option"><input type="checkbox" value="matching" disabled><span>⇄</span><b>Relacionar conceptos</b><small>Próximamente</small></label>
         </div>
         <label class="field-label" for="difficulty">Nivel de dificultad</label>
         <select id="difficulty" class="text-input"><option>Mixto — de básico a avanzado</option><option>Básico — comprensión y memoria</option><option>Intermedio — aplicación</option><option>Avanzado — razonamiento clínico</option><option>Estilo examen universitario</option></select>
@@ -203,7 +203,7 @@ const cards=[
 let qi=0,answers={},checked={},finished=false,ci=0,flipped=false,history=JSON.parse(localStorage.getItem("medstudyHistory")||"[]"),uploaded=[];
 function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));const names={home:"¡Hola, estudiante! 👋",library:"Biblioteca médica",quiz:"Simulador de exámenes",cards:"Tarjetas de estudio",progress:"Mi progreso académico"};document.getElementById("pageTitle").textContent=names[id];if(id==="quiz")renderQuiz();if(id==="progress")renderProgress();if(id==="cards")renderCard();}
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
-function startQuiz(){qi=0;answers={};checked={};finished=false;showPage("quiz")}
+function startQuiz(){activeQuizQuestions=null;activeQuizId=null;qi=0;answers={};checked={};finished=false;showPage("quiz")}
 function renderQuiz(){if(activeQuizQuestions){renderGeneratedQuiz();return}const nums=document.getElementById("qnums");nums.innerHTML=questions.map((q,i)=>`<button class="qnum ${qi===i?"current":""} ${checked[i]?"done":""}" onclick="goQ(${i})">${i+1}</button>`).join("");const q=questions[qi],area=document.getElementById("questionArea");if(finished){const score=questions.filter((q,i)=>answers[i]===q.a).length;area.innerHTML=`<div class="result">${score*10}%</div><h2 style="text-align:center">¡Cuestionario completado!</h2><p class="muted" style="text-align:center">${score} correctas · ${10-score} incorrectas</p><div class="progress"><span style="width:${score*10}%"></span></div><h3>Preguntas por corregir</h3>${questions.map((q,i)=>`<button class="option" onclick="finished=false;qi=${i};renderQuiz()"><span class="letter">${i+1}</span><span>${q.topic} — ${answers[i]===q.a?"Correcta":"Revisar explicación"}</span></button>`).join("")}<div class="quiz-actions"><button class="btn outline" onclick="startQuiz()">Rehacer las 10</button><button class="btn" onclick="showPage('progress')">Ver mi progreso</button></div>`;return}
 area.innerHTML=`<div class="qmeta"><span class="pill">${q.topic}</span><span class="muted">Pregunta ${qi+1} · Opción múltiple</span></div><h2>${q.q}</h2>${q.o.map((o,i)=>`<button class="option ${answers[qi]===i?"selected":""} ${checked[qi]&&i===q.a?"correct":""} ${checked[qi]&&answers[qi]===i&&i!==q.a?"wrong":""}" ${checked[qi]?"disabled":""} onclick="choose(${i})"><span class="letter">${"ABCD"[i]}</span><span>${o}</span>${checked[qi]&&i===q.a?"✓ Correcta":""}</button>`).join("")}${checked[qi]?`<div class="explain"><strong>${answers[qi]===q.a?"✓ ¡Correcto!":"✕ Incorrecto — respuesta correcta: "+ "ABCD"[q.a]}</strong>${q.e}<p class="muted" style="font-size:12px;margin-bottom:0">Referencia: Semana 1, diapositiva ${q.page}.</p></div>`:""}<div class="quiz-actions"><button class="btn outline" ${qi===0?"disabled":""} onclick="goQ(${qi-1})">← Anterior</button>${checked[qi]?`<button class="btn" onclick="nextQ()">${qi===9?"Ver resultados":"Siguiente →"}</button>`:`<button class="btn" ${answers[qi]===undefined?"disabled":""} onclick="checkAnswer()">Comprobar respuesta</button>`}</div><p class="muted" style="font-size:12px;text-align:center">${Object.keys(checked).length}/10 contestadas · ${Math.round(Object.keys(checked).length*10)}% completo</p>`}
 function choose(i){if(activeQuizQuestions){chooseGenerated(i);return}if(checked[qi])return;answers[qi]=i;renderQuiz()}
@@ -215,6 +215,7 @@ function flipCard(){flipped=!flipped;renderCard()}function nextCard(){ci=(ci+1)%
 let sourceItems=[];
 let generatedQuestions=[];
 let generatedQuizTitle="Cuestionario generado por IA";
+let activeQuizId=null;
 let activeQuizQuestions=null;
 let activeQuizAnswers={};
 let activeQuizChecked={};
@@ -241,7 +242,7 @@ async function buildQuestionnaire(){
       setAiStatus("Analizando: "+material.name);
       const {data,error}=await medStudyClient.functions.invoke("generate-quiz",{body:{
         material_id:material.materialId,
-        question_count:count,
+        question_count:Math.ceil(count/materials.length),
         question_types:selectedTypes,
         difficulty,
         language,
@@ -255,7 +256,8 @@ async function buildQuestionnaire(){
     }
     generatedQuestions=results.slice(0,count);
     generatedQuizTitle="Evaluación: "+course;
-    await saveGeneratedQuiz(generatedQuestions,materials[0],{count,difficulty,language,selectedTypes,course,focus});
+    if(generatedQuestions.length<count)throw new Error("No se pudieron generar suficientes preguntas para todos los materiales seleccionados.");
+    activeQuizId=await saveGeneratedQuiz(generatedQuestions,materials[0],{count,difficulty,language,selectedTypes,course,focus});
     launchGeneratedQuiz(generatedQuestions,generatedQuizTitle);
     setAiStatus("Cuestionario generado y guardado correctamente.");
     toast("¡Cuestionario generado con IA!");
@@ -304,7 +306,7 @@ function renderGeneratedQuiz(){
     return;
   }
   const q=items[qi];if(!q){area.textContent="No hay preguntas.";return}
-  area.innerHTML='<div class="qmeta"><span class="pill">'+escapeHtml(q.topic)+'</span><span class="muted">Pregunta '+(qi+1)+' de '+items.length+'</span></div><h2>'+escapeHtml(q.q)+'</h2>'+q.o.map((o,i)=>'<button class="option '+(activeQuizAnswers[qi]===i?'selected ':'')+(activeQuizChecked[qi]&&i===q.a?'correct':'')+(activeQuizChecked[qi]&&activeQuizAnswers[qi]===i&&i!==q.a?'wrong':'')+'" '+(activeQuizChecked[qi]?'disabled':'')+' onclick="chooseGenerated('+i+')"><span class="letter">'+('ABCD'[i]||String(i+1))+'</span><span>'+escapeHtml(o)+'</span></button>').join("")+(activeQuizChecked[qi]?'<div class="explain"><strong>'+(activeQuizAnswers[qi]===q.a?'✓ ¡Correcto!':'✕ Revisa la respuesta')+'</strong>'+escapeHtml(q.e)+'</div>':'')+'<div class="quiz-actions"><button class="btn outline" '+(qi===0?'disabled':'')+' onclick="goGeneratedQ('+(qi-1)+')">← Anterior</button>'+(activeQuizChecked[qi]?'<button class="btn" onclick="nextGeneratedQ()">'+(qi===items.length-1?'Finalizar':'Siguiente →')+'</button>':'<button class="btn" '+(activeQuizAnswers[qi]===undefined?'disabled':'')+' onclick="checkGenerated()">Comprobar respuesta</button>')+'</div><p class="muted" style="text-align:center;font-size:12px">'+Object.keys(activeQuizChecked).length+'/'+items.length+' respondidas</p>';
+  area.innerHTML='<div class="qmeta"><span class="pill">'+escapeHtml(q.topic)+'</span><span class="muted">'+(q.type==="true_false"?"Verdadero / falso":q.type==="clinical_case"?"Caso clínico":"Opción múltiple")+' · Pregunta '+(qi+1)+' de '+items.length+'</span></div><h2>'+escapeHtml(q.q)+'</h2>'+q.o.map((o,i)=>'<button class="option '+(activeQuizAnswers[qi]===i?'selected ':'')+(activeQuizChecked[qi]&&i===q.a?'correct':'')+(activeQuizChecked[qi]&&activeQuizAnswers[qi]===i&&i!==q.a?'wrong':'')+'" '+(activeQuizChecked[qi]?'disabled':'')+' onclick="chooseGenerated('+i+')"><span class="letter">'+('ABCD'[i]||String(i+1))+'</span><span>'+escapeHtml(o)+'</span></button>').join("")+(activeQuizChecked[qi]?'<div class="explain"><strong>'+(activeQuizAnswers[qi]===q.a?'✓ ¡Correcto!':'✕ Revisa la respuesta')+'</strong>'+escapeHtml(q.e)+'</div>':'')+'<div class="quiz-actions"><button class="btn outline" '+(qi===0?'disabled':'')+' onclick="goGeneratedQ('+(qi-1)+')">← Anterior</button>'+(activeQuizChecked[qi]?'<button class="btn" onclick="nextGeneratedQ()">'+(qi===items.length-1?'Finalizar':'Siguiente →')+'</button>':'<button class="btn" '+(activeQuizAnswers[qi]===undefined?'disabled':'')+' onclick="checkGenerated()">Comprobar respuesta</button>')+'</div><p class="muted" style="text-align:center;font-size:12px">'+Object.keys(activeQuizChecked).length+'/'+items.length+' respondidas</p>';
 }
 function chooseGenerated(i){if(activeQuizChecked[qi])return;activeQuizAnswers[qi]=i;renderGeneratedQuiz()}
 function checkGenerated(){if(activeQuizAnswers[qi]===undefined)return;activeQuizChecked[qi]=true;renderGeneratedQuiz()}
@@ -312,12 +314,13 @@ function goGeneratedQ(i){qi=i;renderGeneratedQuiz()}
 function nextGeneratedQ(){if(qi<activeQuizQuestions.length-1){qi++;renderGeneratedQuiz();return}finished=true;renderGeneratedQuiz();saveGeneratedAttempt()}
 function restartGeneratedQuiz(){qi=0;finished=false;activeQuizAnswers={};activeQuizChecked={};renderGeneratedQuiz()}
 async function saveGeneratedAttempt(){
-  if(!medStudyClient||!medStudyUser)return;
+  if(!medStudyClient||!medStudyUser||!activeQuizId)return;
   const total=activeQuizQuestions.length,correct=activeQuizQuestions.filter((q,i)=>activeQuizAnswers[i]===q.a).length;
-  const {data:quiz}=await medStudyClient.from("quizzes").select("id").eq("user_id",medStudyUser.id).eq("title",generatedQuizTitle).order("created_at",{ascending:false}).limit(1).maybeSingle();
-  if(!quiz)return;
-  const {error}=await medStudyClient.from("quiz_attempts").insert({user_id:medStudyUser.id,quiz_id:quiz.id,answers:activeQuizAnswers,score:correct/total*100,correct_count:correct,total_count:total});
-  if(error)console.error("No se pudo guardar el intento:",error);
+  const {error}=await medStudyClient.from("quiz_attempts").insert({user_id:medStudyUser.id,quiz_id:activeQuizId,answers:activeQuizAnswers,score:correct/total*100,correct_count:correct,total_count:total});
+  if(error){console.error("No se pudo guardar el intento:",error);toast("Examen completado; no se pudo guardar el resultado.");}
+  history.push({date:new Date().toLocaleDateString("es-PE"),score:correct/total*10,correct,wrong:total-correct});
+  localStorage.setItem("medstudyHistory",JSON.stringify(history));
+  updateStats();
 }
 
 document.getElementById("fileInput").addEventListener("change",async e=>{const files=[...e.target.files].slice(0,5);for(const f of files){if(f.size>20*1024*1024){toast(`${f.name}: supera el límite de 20 MB.`);continue}if(!medStudyClient||!medStudyUser){sourceItems.push({kind:"Archivo local",name:f.name,detail:`${(f.size/1024/1024).toFixed(2)} MB · no sincronizado; inicia sesión para subirlo`});renderSources();continue}try{toast(`Subiendo ${f.name}…`);const safe=f.name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g,"_");const path=`${medStudyUser.id}/${crypto.randomUUID()}_${safe}`;const {error:upErr}=await medStudyClient.storage.from("medical-materials").upload(path,f,{contentType:f.type||"application/octet-stream",upsert:false});if(upErr)throw upErr;const {error:dbErr}=await medStudyClient.from("study_materials").insert({user_id:medStudyUser.id,title:f.name,source_type:"file",storage_path:path,mime_type:f.type||null,size_bytes:f.size,course:document.getElementById("courseSelect").value});if(dbErr){await medStudyClient.storage.from("medical-materials").remove([path]);throw dbErr}sourceItems.push({kind:"Archivo en la nube",name:f.name,detail:`${(f.size/1024/1024).toFixed(2)} MB · guardado en tu cuenta`,cloud:true});renderSources();toast(`${f.name} guardado en la nube.`)}catch(err){console.error(err);toast(`No se pudo subir ${f.name}: ${err.message||"error de conexión"}`)}}e.target.value=""});
@@ -353,8 +356,22 @@ function applyMedStudySession(session){
   if(medStudyUser){document.getElementById("authUserEmail").textContent=medStudyUser.email||"Cuenta conectada";setCloudStatus("Sesión iniciada. Tus nuevos materiales se guardarán en la nube.");loadCloudMaterials();}
   else setCloudStatus("Inicia sesión para guardar materiales y acceder desde otros dispositivos.");
 }
-async function signInMedStudy(){if(!medStudyClient){toast("Configura primero supabase-config.js.");return}const email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value;if(!email||!password){toast("Escribe tu correo y contraseña.");return}const {error}=await medStudyClient.auth.signInWithPassword({email,password});if(error)toast("No se pudo iniciar sesión: "+error.message);else toast("Sesión iniciada.")}
-async function signUpMedStudy(){if(!medStudyClient){toast("Configura primero supabase-config.js.");return}const email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value;if(!email||password.length<8){toast("Escribe un correo válido y una contraseña de al menos 8 caracteres.");return}const {data,error}=await medStudyClient.auth.signUp({email,password});if(error)toast("No se pudo crear la cuenta: "+error.message);else if(!data.session)toast("Cuenta creada. Revisa tu correo para confirmar el registro.");else toast("Cuenta creada e iniciada.")}
+async function signInMedStudy(){
+  if(!medStudyClient){setCloudStatus("Supabase no está disponible. Recarga la página y revisa tu conexión.");toast("Supabase no está disponible.");return}
+  const email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value;
+  if(!email||!password){toast("Escribe tu correo y contraseña.");return}
+  setCloudStatus("Comprobando tus credenciales…");
+  try{const {error}=await medStudyClient.auth.signInWithPassword({email,password});if(error)throw error;toast("Sesión iniciada.");}
+  catch(err){setCloudStatus("No se pudo iniciar sesión: "+(err.message||"error de conexión"));toast("Error de inicio: "+(err.message||"revisa tu conexión"));}
+}
+async function signUpMedStudy(){
+  if(!medStudyClient){setCloudStatus("Supabase no está disponible. Recarga la página y revisa tu conexión.");toast("Supabase no está disponible.");return}
+  const email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value;
+  if(!email||password.length<8){toast("Escribe un correo válido y una contraseña de al menos 8 caracteres.");return}
+  setCloudStatus("Creando tu cuenta…");
+  try{const {data,error}=await medStudyClient.auth.signUp({email,password});if(error)throw error;if(!data.session){setCloudStatus("Cuenta creada. Revisa tu correo para confirmar el registro.");toast("Revisa tu correo para confirmar la cuenta.");}else toast("Cuenta creada e iniciada.");}
+  catch(err){setCloudStatus("No se pudo crear la cuenta: "+(err.message||"error de conexión"));toast("Error de registro: "+(err.message||"revisa tu conexión"));}
+}
 async function signOutMedStudy(){if(medStudyClient){const {error}=await medStudyClient.auth.signOut();if(error)toast("No se pudo cerrar sesión: "+error.message);else toast("Sesión cerrada.")}}
 async function loadCloudMaterials(){if(!medStudyClient||!medStudyUser)return;const {data,error}=await medStudyClient.from("study_materials").select("id,title,source_type,storage_path,mime_type,size_bytes,created_at,course").eq("user_id",medStudyUser.id).order("created_at",{ascending:false}).limit(100);if(error){console.error(error);setCloudStatus("Sesión iniciada; no se pudo cargar la biblioteca: "+error.message);return}const cloudItems=(data||[]).map(m=>({kind:m.source_type==="text"?"Texto en la nube":"Archivo en la nube",name:m.title,detail:m.course||"Guardado en tu cuenta",cloud:true,materialId:m.id,storagePath:m.storage_path}));const localOnly=sourceItems.filter(x=>!x.cloud);sourceItems=[...cloudItems,...localOnly];renderSources();setCloudStatus(`${medStudyUser.email||"Cuenta"} · ${cloudItems.length} material(es) sincronizados.`)}
 initMedStudyCloud();
