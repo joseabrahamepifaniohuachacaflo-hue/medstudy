@@ -249,7 +249,19 @@ async function buildQuestionnaire(){
         course,
         focus
       }});
-      if(error)throw new Error(error.message||"No se pudo contactar la función de IA.");
+      if(error){
+        let detail=error.message||"No se pudo contactar la función de IA.";
+        try{
+          if(error.context&&typeof error.context.json==="function"){
+            const payload=await error.context.json();
+            if(payload?.error)detail=payload.error;
+            else if(payload?.message)detail=payload.message;
+            else if(payload?.msg)detail=payload.msg;
+          }
+        }catch(_){}
+        const status=error.context?.status;
+        throw new Error((status?"HTTP "+status+": ":"")+detail);
+      }
       if(data?.error)throw new Error(data.error);
       if(!Array.isArray(data?.questions)||!data.questions.length)throw new Error("La IA no devolvió preguntas para "+material.name+".");
       results.push(...data.questions.map(q=>({...q,topic:q.topic||course,source:material.name})));
