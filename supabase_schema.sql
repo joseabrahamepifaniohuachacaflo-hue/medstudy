@@ -116,18 +116,33 @@ values (
   20971520,
   array[
     'application/pdf',
-    'application/vnd.ms-powerpoint',
-    'application/vnd.openxmlformats-officedocument.presentationml.presentation',
     'application/msword',
     'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    'application/vnd.ms-powerpoint',
+    'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+    'application/vnd.ms-excel',
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
     'text/plain',
+    'text/markdown',
+    'text/csv',
+    'text/tab-separated-values',
+    'text/html',
+    'application/json',
+    'application/xml',
+    'application/rtf',
+    'text/rtf',
+    'application/vnd.oasis.opendocument.text',
+    'application/vnd.oasis.opendocument.presentation',
     'image/jpeg',
     'image/png',
-    'image/webp'
+    'image/webp',
+    'image/gif',
+    'application/octet-stream'
   ]
 )
-on conflict (id) do nothing;
-
+on conflict (id) do update set
+  file_size_limit = excluded.file_size_limit,
+  allowed_mime_types = excluded.allowed_mime_types;
 drop policy if exists "Users access own medical files" on storage.objects;
 create policy "Users access own medical files"
 on storage.objects for all to authenticated
