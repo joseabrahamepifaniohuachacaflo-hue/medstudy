@@ -55,7 +55,7 @@
     <div class="stat"><small>Exámenes realizados</small><strong id="statExams">0</strong></div>
     <div class="stat"><small>Preguntas correctas</small><strong id="statCorrect">0</strong></div>
     <div class="stat"><small>Tarjetas disponibles</small><strong id="statCards">12</strong></div>
-    <div class="stat"><small>Materiales añadidos</small><strong id="statFiles">1</strong></div>
+    <div class="stat"><small>Materiales añadidos</small><strong id="statFiles">0</strong></div>
   </div>
   <div class="section-head"><h2>Continúa aprendiendo</h2><span class="pill">TERCER CICLO</span></div>
   <div class="grid">
@@ -98,7 +98,7 @@
           <button class="btn" onclick="addVideoSource()">Añadir video</button>
         </div>
         <div class="section-head"><h3>Materiales seleccionados</h3><span class="muted small" id="fileCount">1 material</span></div>
-        <div id="selectedSources" class="selected-sources"><span class="source-chip">✓ Semana 1 · Célula, tejido y homeostasis</span></div>
+        <div id="selectedSources" class="selected-sources"><span class="small muted">Aún no has seleccionado materiales.</span></div>
         <p class="small muted">¿Prefieres escribir tú las preguntas? <a href="#" onclick="showPage('quiz');return false">Practicar con el simulador disponible</a></p>
       </div>
       <div class="card" style="margin-top:16px">
@@ -375,7 +375,7 @@ async function signUpMedStudy(){
 async function signOutMedStudy(){if(medStudyClient){const {error}=await medStudyClient.auth.signOut();if(error)toast("No se pudo cerrar sesión: "+error.message);else toast("Sesión cerrada.")}}
 async function loadCloudMaterials(){if(!medStudyClient||!medStudyUser)return;const {data,error}=await medStudyClient.from("study_materials").select("id,title,source_type,storage_path,mime_type,size_bytes,created_at,course").eq("user_id",medStudyUser.id).order("created_at",{ascending:false}).limit(100);if(error){console.error(error);setCloudStatus("Sesión iniciada; no se pudo cargar la biblioteca: "+error.message);return}const cloudItems=(data||[]).map(m=>({kind:m.source_type==="text"?"Texto en la nube":"Archivo en la nube",name:m.title,detail:m.course||"Guardado en tu cuenta",cloud:true,materialId:m.id,storagePath:m.storage_path}));const localOnly=sourceItems.filter(x=>!x.cloud);sourceItems=[...cloudItems,...localOnly];renderSources();setCloudStatus(`${medStudyUser.email||"Cuenta"} · ${cloudItems.length} material(es) sincronizados.`)}
 initMedStudyCloud();
-renderQuiz();renderCard();updateStats();
+renderSources();renderQuiz();renderCard();updateStats();
 </script>
 <script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }</script>
 </body></html>
