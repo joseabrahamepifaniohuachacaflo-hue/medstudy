@@ -16,7 +16,7 @@ El código de la aplicación y la Edge Function ya están en este repositorio. P
 3. Añade un secreto con este nombre exacto: `OPENAI_API_KEY`.
 4. Pega como valor tu clave de OpenAI y guarda.
 
-La clave no se pone en `index.html`, `supabase-config.js` ni en GitHub.
+La clave no se pone en `index.html`, `supabase-config.js` ni en GitHub. La nueva clave debe mantenerse privada; si se mostró en una captura o se pegó en un chat, revócala y crea otra.
 
 ## 3. Desplegar la Edge Function
 
@@ -25,7 +25,7 @@ La clave no se pone en `index.html`, `supabase-config.js` ni en GitHub.
 3. Nombra la función exactamente `generate-quiz`.
 4. Abre este archivo del repositorio y copia todo su contenido en el editor de Supabase:
    `supabase/functions/generate-quiz/index.ts`
-5. Despliega la función. Mantén la verificación JWT habilitada.
+5. En las opciones de despliegue, desactiva la verificación JWT del gateway para esta función, de acuerdo con `supabase/config.toml` (`verify_jwt = false`). La función no queda abierta: valida dentro del código el JWT del usuario con `createSupabaseContext(req, { auth: 'user' })` y aplica RLS. No elimines esa validación del código.
 
 También puedes desplegarla con Supabase CLI desde la raíz del repositorio: inicia sesión con `supabase login`, vincula el proyecto con `supabase link --project-ref cywpojyhsbfzrcsfpybk` y ejecuta `supabase functions deploy generate-quiz`.
 
