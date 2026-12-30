@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5142c8">
+<meta name="description" content="MedStudy: plataforma de estudio para estudiantes de Medicina.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>MedStudy — Plataforma de estudio médico</title>
+<style>
+:root{--bg:#f5f6fb;--panel:#fff;--ink:#202238;--muted:#73778e;--line:#e5e7f0;--purple:#5142c8;--purple2:#6d5ce7;--green:#168653;--red:#c43d4d;--amber:#a76a13;--shadow:0 8px 28px rgba(35,35,70,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}button,input{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.sidebar{background:#fff;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:24px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:20px;padding:0 8px}.brandmark{width:36px;height:36px;border-radius:12px;background:var(--purple);color:white;display:grid;place-items:center;font-size:19px}.navlabel{font-size:11px;color:#989bb0;font-weight:800;letter-spacing:.12em;padding:0 12px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;text-align:left;padding:12px;border-radius:11px;color:#62667c;font-weight:650}.nav button.active,.nav button:hover{background:#f0efff;color:var(--purple)}.side-note{margin-top:auto;padding:15px;border-radius:14px;background:#f3f1ff;color:#554b9b;font-size:12px;line-height:1.5}.main{min-width:0;padding:28px clamp(18px,4vw,54px) 50px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:16px}.eyebrow{color:var(--purple);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.top h1{font-size:clamp(25px,3vw,34px);margin:5px 0}.muted{color:var(--muted)}.avatar{width:40px;height:40px;border-radius:50%;background:#e7e4ff;color:var(--purple);display:grid;place-items:center;font-weight:800}.page{display:none}.page.active{display:block}.hero{background:linear-gradient(115deg,#27235e,#5747ce 68%,#7569e8);color:white;border-radius:22px;padding:28px;display:flex;justify-content:space-between;gap:24px;align-items:center;box-shadow:var(--shadow)}.hero h2{font-size:25px;margin:0 0 8px}.hero p{margin:0;color:#e2dfff;max-width:590px;line-height:1.55}.hero .hero-icon{font-size:54px;opacity:.9}.btn{border:0;border-radius:11px;background:var(--purple);color:white;padding:11px 16px;font-weight:750}.btn:hover{filter:brightness(1.07)}.btn.light{background:white;color:var(--purple)}.btn.outline{background:white;color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.45;cursor:not-allowed}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow)}.stat small{color:var(--muted);font-weight:650}.stat strong{display:block;font-size:27px;margin-top:8px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:26px 0 13px;gap:12px}.section-head h2{font-size:19px;margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.course{cursor:pointer;transition:.15s}.course:hover{transform:translateY(-2px);border-color:#c8c2ff}.course .emoji{font-size:27px}.course h3{margin:12px 0 5px}.course p{font-size:13px;color:var(--muted);margin:0 0 15px;line-height:1.45}.pill{display:inline-flex;align-items:center;border-radius:99px;padding:5px 9px;background:#f0efff;color:var(--purple);font-size:11px;font-weight:800}.progress{height:7px;background:#ececf4;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:var(--purple);border-radius:20px}.quiz-layout{display:grid;grid-template-columns:190px 1fr;gap:18px}.qnav{align-self:start}.qnums{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:13px}.qnum{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 0;font-weight:750;color:#60647b}.qnum.current{background:var(--purple);color:#fff;border-color:var(--purple)}.qnum.done{border-color:#8dcdb0;background:#effaf4;color:var(--green)}.question-card{padding:25px}.qmeta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:20px}.question-card h2{font-size:21px;line-height:1.4;margin:0 0 20px}.option{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px;margin:9px 0;border:1px solid var(--line);background:white;border-radius:12px;color:var(--ink)}.option:hover:not(:disabled){border-color:#aaa1f2;background:#faf9ff}.letter{flex:none;width:28px;height:28px;border-radius:8px;background:#eeedfa;color:var(--purple);display:grid;place-items:center;font-weight:850}.option.selected{border:2px solid var(--purple);padding:12px}.option.correct{border-color:#58b98a;background:#effaf4}.option.wrong{border-color:#d88b46;background:#fff8ed}.explain{margin-top:17px;padding:16px;border-radius:12px;background:#f5f6fa;line-height:1.55}.explain strong{display:block;margin-bottom:6px}.quiz-actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px}.upload{border:2px dashed #c9c6e8;border-radius:16px;padding:28px;text-align:center;background:#fbfaff}.upload input{display:none}.upload label{display:inline-block;margin-top:12px}.file-list{display:grid;gap:9px;margin-top:15px}.file-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:11px;background:white}.flashcard{min-height:220px;display:grid;place-items:center;text-align:center;cursor:pointer;background:linear-gradient(145deg,#fff,#f3f1ff);border:1px solid #dedafc;border-radius:20px;padding:28px}.flashcard .front{font-size:22px;font-weight:800;max-width:600px}.flashcard .back{font-size:18px;line-height:1.6;max-width:650px}.flash-actions{display:flex;justify-content:center;gap:10px;margin-top:15px}.empty{padding:25px;text-align:center;color:var(--muted)}.result{font-size:48px;font-weight:900;color:var(--purple);text-align:center}.topic-list{display:flex;flex-wrap:wrap;gap:8px}.topic{border:1px solid var(--line);border-radius:99px;padding:7px 11px;background:white;font-size:12px;color:#656980}.toast{position:fixed;bottom:20px;right:20px;background:#242343;color:white;padding:12px 16px;border-radius:12px;display:none;box-shadow:var(--shadow)}
+.builder-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(220px,.8fr);gap:16px;align-items:start}.builder-summary{position:sticky;top:18px}.source-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}.source-tab{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;min-height:100px;padding:12px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink)}.source-tab.active{border:2px solid var(--purple);padding:11px;background:#f4f2ff;color:var(--purple)}.source-tab b{font-size:13px}.source-tab small,.small{font-size:11px;color:var(--muted);line-height:1.5}.source-panel[hidden]{display:none}.dropzone{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;border:1.5px dashed #c6c1e7;border-radius:13px;padding:20px 12px;margin:14px 0;cursor:pointer;color:var(--ink)}.dropzone:hover{background:#faf9ff;border-color:var(--purple)}.field-label{display:block;font-size:13px;font-weight:750;margin:19px 0 8px}.text-input,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:white;color:var(--ink);outline:none}.text-input:focus,textarea:focus{border-color:var(--purple)}textarea{min-height:110px;resize:vertical}.choice-row{display:flex;gap:5px;background:#f0eff8;padding:4px;border-radius:10px;width:max-content}.choice{border:0;border-radius:8px;background:transparent;padding:9px 17px;color:#5c6075}.choice.active{background:white;color:var(--purple);font-weight:850;box-shadow:0 1px 5px #0001}.type-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.type-option{display:flex;flex-direction:column;gap:5px;border:1px solid var(--line);border-radius:11px;padding:11px;cursor:pointer}.type-option:has(input:checked){border:1.5px solid var(--purple);background:#f5f3ff}.type-option input{accent-color:var(--purple);align-self:flex-end}.type-option span{font-size:20px;color:var(--purple)}.type-option b{font-size:12px}.type-option small{font-size:10px;color:var(--muted)}.summary-purple{margin:12px 0 17px;padding:16px;border-radius:13px;color:white;background:linear-gradient(135deg,#4a38c1,#6d5ce7)}.summary-purple strong{font-size:26px;margin-left:8px}.summary-purple h3{margin:12px 0 3px}.summary-purple small{color:#e3dfff}.summary-line{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:11px}.summary-line span{color:var(--muted)}.summary-line b{text-align:right;max-width:65%}.source-chip{display:inline-block;padding:7px 10px;background:#f0efff;color:var(--purple);border-radius:8px;font-size:11px;margin:3px}.file-row .remove-file{border:0;background:#fff0f1;color:#b43a4a;border-radius:8px;padding:6px 9px}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{position:sticky;top:0;z-index:5;padding:10px 12px;display:block;border-right:0;border-bottom:1px solid var(--line)}.brand{display:none}.navlabel,.side-note{display:none}.nav{display:flex;overflow:auto;gap:5px}.nav button{white-space:nowrap;padding:9px 12px;font-size:13px}.main{padding:20px 14px 40px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}.quiz-layout{grid-template-columns:1fr}.qnav{order:2}.qnums{grid-template-columns:repeat(10,1fr)}.qnum{padding:7px 0}.question-card{order:1}}@media(max-width:900px){.builder-grid{grid-template-columns:1fr}.builder-summary{position:static}.type-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.source-tabs{grid-template-columns:1fr}.source-tab{min-height:0}.type-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.grid{grid-template-columns:1fr}.hero{padding:22px}.hero-icon{display:none}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:22px}.top{margin-bottom:18px}.question-card{padding:17px}.question-card h2{font-size:18px}.qnums{grid-template-columns:repeat(5,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brandmark">✚</div> MedStudy</div>
+  <div><div class="navlabel">MENÚ PRINCIPAL</div><nav class="nav">
+    <button class="active" data-page="home">⌂ &nbsp; Inicio</button>
+    <button data-page="library">▤ &nbsp; Biblioteca</button>
+    <button data-page="quiz">☑ &nbsp; Exámenes</button>
+    <button data-page="cards">▧ &nbsp; Tarjetas</button>
+    <button data-page="progress">◫ &nbsp; Mi progreso</button>
+  </nav></div>
+  <div class="side-note"><b>Tu objetivo</b><br>Aprender medicina comprendiendo los mecanismos, no solo memorizando respuestas.</div>
+</aside>
+<main class="main">
+<header class="top"><div><div class="eyebrow">Tu espacio de aprendizaje</div><h1 id="pageTitle">¡Hola, estudiante! 👋</h1><div class="muted">Estudia, practica y mejora cada día.</div></div><div class="avatar">JM</div></header>
+
+<section id="home" class="page active">
+  <div class="hero"><div><h2>Tu siguiente paso para dominar Medicina</h2><p>Convierte tus clases en cuestionarios, casos clínicos y tarjetas de estudio. Empieza con el material de Morfología y Fisiología Clínica — Semana 1.</p><br><button class="btn light" onclick="startQuiz()">Comenzar examen →</button></div><div class="hero-icon">🩺</div></div>
+  <div class="stats">
+    <div class="stat"><small>Exámenes realizados</small><strong id="statExams">0</strong></div>
+    <div class="stat"><small>Preguntas correctas</small><strong id="statCorrect">0</strong></div>
+    <div class="stat"><small>Tarjetas disponibles</small><strong id="statCards">12</strong></div>
+    <div class="stat"><small>Materiales añadidos</small><strong id="statFiles">1</strong></div>
+  </div>
+  <div class="section-head"><h2>Continúa aprendiendo</h2><span class="pill">TERCER CICLO</span></div>
+  <div class="grid">
+    <div class="card course" onclick="startQuiz()"><div class="emoji">🧫</div><h3>Célula y tejidos</h3><p>Membrana, orgánulos y los cuatro tejidos fundamentales.</p><div class="progress"><span style="width:0%" id="homeProgress"></span></div><small class="muted">Semana 1 · 10 preguntas</small></div>
+    <div class="card course" onclick="showPage('cards')"><div class="emoji">🧠</div><h3>Tarjetas de memoria</h3><p>Repasa conceptos clave y comprueba lo que recuerdas.</p><span class="pill">12 tarjetas</span></div>
+    <div class="card course" onclick="showPage('library')"><div class="emoji">📚</div><h3>Biblioteca médica</h3><p>Organiza PDF, presentaciones y apuntes de tus cursos.</p><span class="pill">Ver biblioteca</span></div>
+  </div>
+  <div class="section-head"><h2>Temas de la Semana 1</h2></div>
+  <div class="topic-list"><span class="topic">Célula eucariota y procariota</span><span class="topic">Membrana plasmática</span><span class="topic">Tejido epitelial</span><span class="topic">Tejido conjuntivo</span><span class="topic">Tejido muscular</span><span class="topic">Tejido nervioso</span><span class="topic">Homeostasis</span><span class="topic">Potencial de acción</span><span class="topic">pH y ósmosis</span></div>
+</section>
+
+<section id="library" class="page">
+  <div class="section-head"><div><h2>Crear nuevo cuestionario</h2><span class="pill">● Añadiendo a tu biblioteca médica</span></div></div>
+  <div class="builder-grid">
+    <div>
+      <div class="card">
+        <h3 style="margin-top:0">Material de aprendizaje</h3>
+        <div class="source-tabs">
+          <button class="source-tab active" data-source="files">⇧<b>Subir archivo</b><small>PDF, JPG, PNG, WebP, PPT, DOC</small></button>
+          <button class="source-tab" data-source="text">☷<b>Entrada de texto</b><small>Pega apuntes o texto de clase</small></button>
+          <button class="source-tab" data-source="video">▻<b>Video de YouTube</b><small>Enlace de una clase con subtítulos</small></button>
+        </div>
+        <div id="sourceFiles" class="source-panel">
+          <p class="muted small">De los apuntes que ya añadiste</p>
+          <div id="fileList" class="file-list"><div class="file-row"><span>📊 &nbsp; Semana 1. Célula, tejido, homeostasis.pptx<br><small class="muted">Morfología y Fisiología Clínica · material inicial</small></span><span class="pill">Añadido</span></div></div>
+          <label class="dropzone" for="fileInput"><span style="font-size:28px">⇧</span><b>Añadir otros archivos</b><span>Arrastra y suelta aquí o haz clic para buscar</span><small>PDF, PPT, PPTX, DOC, DOCX, TXT, JPG, PNG, WebP · Máximo 5 archivos por selección</small></label>
+          <input id="fileInput" type="file" multiple accept=".pdf,.ppt,.pptx,.doc,.docx,.txt,.jpg,.jpeg,.png,.webp">
+          <p class="muted small">Los archivos se agregan a esta sesión del navegador. Para convertir su contenido en preguntas automáticamente será necesario activar el servicio de IA.</p>
+        </div>
+        <div id="sourceText" class="source-panel" hidden>
+          <label class="field-label" for="studyText">Pega aquí tus apuntes, resumen o texto de clase</label>
+          <textarea id="studyText" maxlength="20000" placeholder="Pega el contenido de tu clase aquí…"></textarea>
+          <div class="small muted" id="textCount">0 / 20 000 caracteres</div>
+          <button class="btn" style="margin-top:12px" onclick="addTextSource()">Añadir texto a mis materiales</button>
+        </div>
+        <div id="sourceVideo" class="source-panel" hidden>
+          <label class="field-label" for="youtubeUrl">Enlace de YouTube</label>
+          <input id="youtubeUrl" class="text-input" type="url" placeholder="https://www.youtube.com/watch?v=…">
+          <p class="small muted">Para crear preguntas a partir del video, el sistema necesitará acceso a sus subtítulos o transcripción.</p>
+          <button class="btn" onclick="addVideoSource()">Añadir video</button>
+        </div>
+        <div class="section-head"><h3>Materiales seleccionados</h3><span class="muted small" id="fileCount">1 material</span></div>
+        <div id="selectedSources" class="selected-sources"><span class="source-chip">✓ Semana 1 · Célula, tejido y homeostasis</span></div>
+        <p class="small muted">¿Prefieres escribir tú las preguntas? <a href="#" onclick="showPage('quiz');return false">Practicar con el simulador disponible</a></p>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3 style="margin-top:0">Configuración del cuestionario</h3>
+        <label class="field-label">Máximo de preguntas</label>
+        <div class="choice-row" id="questionCount"><button class="choice" data-count="5">5</button><button class="choice active" data-count="10">10</button><button class="choice" data-count="20">20</button><button class="choice" data-count="40">40</button></div>
+        <label class="field-label" for="quizLanguage">Idioma del cuestionario</label>
+        <select id="quizLanguage" class="text-input"><option>Automático — según el idioma de origen</option><option>Español</option><option>Inglés</option><option>Português</option></select>
+        <label class="field-label">Tipos de preguntas</label>
+        <div class="type-grid">
+          <label class="type-option"><input type="checkbox" checked value="multiple"><span>☷</span><b>Opción múltiple</b><small>Elige entre A, B, C, D</small></label>
+          <label class="type-option"><input type="checkbox" checked value="truefalse"><span>◉</span><b>Verdadero/Falso</b><small>Decide si es correcto</small></label>
+          <label class="type-option"><input type="checkbox" value="short"><span>✎</span><b>Respuesta corta</b><small>Escribe tu respuesta</small></label>
+          <label class="type-option"><input type="checkbox" value="blank"><span>⌁</span><b>Completar espacio</b><small>Completa la frase</small></label>
+          <label class="type-option"><input type="checkbox" value="clinical"><span>✚</span><b>Casos clínicos</b><small>Aplica el razonamiento médico</small></label>
+          <label class="type-option"><input type="checkbox" value="matching"><span>⇄</span><b>Relacionar conceptos</b><small>Une términos y definiciones</small></label>
+        </div>
+        <label class="field-label" for="difficulty">Nivel de dificultad</label>
+        <select id="difficulty" class="text-input"><option>Mixto — de básico a avanzado</option><option>Básico — comprensión y memoria</option><option>Intermedio — aplicación</option><option>Avanzado — razonamiento clínico</option><option>Estilo examen universitario</option></select>
+        <label class="field-label" for="courseSelect">Asignatura</label>
+        <select id="courseSelect" class="text-input">
+          <option>Morfología y Fisiología Clínica</option><option>Anatomía</option><option>Histología</option><option>Fisiología</option><option>Bioquímica</option><option>Biología celular y molecular</option><option>Genética</option><option>Embriología</option><option>Farmacología</option><option>Microbiología y Parasitología</option><option>Inmunología</option><option>Patología</option><option>Fisiopatología</option><option>Propedéutica y Semiología</option><option>Medicina interna</option><option>Cirugía</option><option>Pediatría</option><option>Ginecología y Obstetricia</option><option>Salud pública y Epidemiología</option><option>Investigación en salud</option><option>Otra asignatura</option>
+        </select>
+        <label class="field-label" for="customCourse">Otra asignatura (opcional)</label>
+        <input id="customCourse" class="text-input" placeholder="Escribe el nombre de tu curso">
+        <label class="field-label" for="quizFocus">Instrucciones adicionales (opcional)</label>
+        <textarea id="quizFocus" maxlength="1200" placeholder="Ej.: prioriza mecanismos fisiológicos, correlación clínica, diagnóstico diferencial y tratamiento…"></textarea>
+        <button class="btn" style="width:100%;margin-top:16px" onclick="buildQuestionnaire()">Crear cuestionario con este material →</button>
+        <p class="small muted">En esta versión, el botón inicia el cuestionario de demostración disponible. La generación real desde documentos nuevos se habilitará al conectar el motor de IA.</p>
+      </div>
+    </div>
+    <aside class="card builder-summary">
+      <small class="muted">Tu cuestionario</small>
+      <div class="summary-purple"><div style="font-size:32px">⇧</div><strong id="summaryCount">10</strong> preguntas como máximo<h3>Nuevo cuestionario</h3><small>Automático — según el idioma de origen</small></div>
+      <div class="summary-line"><span>Origen</span><b id="summaryOrigin">Semana 1</b></div>
+      <div class="summary-line"><span>Tipos</span><b id="summaryTypes">Opción múltiple, Verdadero/Falso</b></div>
+      <div class="summary-line"><span>Asignatura</span><b id="summaryCourse">Morfología y Fisiología Clínica</b></div>
+      <div class="summary-line"><span>Dificultad</span><b id="summaryDifficulty">Mixto</b></div>
+      <button class="btn" style="width:100%;margin-top:15px" onclick="buildQuestionnaire()">Añade contenido para generar</button>
+      <p class="small muted" style="text-align:center">Puedes organizar materiales de todos los ciclos y asignaturas de Medicina.</p>
+    </aside>
+  </div>
+</section>
+<section id="quiz" class="page">
+  <div class="section-head"><h2>Simulador de exámenes</h2><span class="pill">SEMANA 1 · MORFOLOGÍA Y FISIOLOGÍA</span></div>
+  <div class="quiz-layout">
+    <div class="card qnav"><b>Preguntas</b><div class="qnums" id="qnums"></div><div class="muted" style="font-size:12px;margin-top:12px">🟣 Actual<br>🟢 Respondida</div></div>
+    <div class="card question-card" id="questionArea"></div>
+  </div>
+</section>
+
+<section id="cards" class="page">
+  <div class="section-head"><h2>Tarjetas de estudio</h2><span class="pill">REPASO ACTIVO</span></div>
+  <p class="muted">Toca la tarjeta para revelar la respuesta. Intenta responder antes de girarla.</p>
+  <div class="card" style="max-width:780px;margin:auto">
+    <div style="display:flex;justify-content:space-between;margin-bottom:12px"><span class="muted" id="cardCounter">Tarjeta 1 de 12</span><span class="pill">Semana 1</span></div>
+    <div class="flashcard" id="flashcard" onclick="flipCard()"><div class="front" id="cardText"></div></div>
+    <div class="flash-actions"><button class="btn outline" onclick="prevCard()">← Anterior</button><button class="btn" onclick="flipCard()">Voltear tarjeta</button><button class="btn outline" onclick="nextCard()">Siguiente →</button></div>
+    <div class="flash-actions"><button class="btn outline" onclick="rateCard(false)">✕ Necesito repasar</button><button class="btn" onclick="rateCard(true)">✓ La sé</button></div>
+  </div>
+</section>
+
+<section id="progress" class="page">
+  <div class="section-head"><h2>Mi progreso académico</h2></div>
+  <div class="stats"><div class="stat"><small>Exámenes terminados</small><strong id="pExams">0</strong></div><div class="stat"><small>Respuestas correctas</small><strong id="pCorrect">0</strong></div><div class="stat"><small>Respuestas incorrectas</small><strong id="pWrong">0</strong></div><div class="stat"><small>Mejor resultado</small><strong id="pBest">0%</strong></div></div>
+  <div class="card"><h3>Historial de evaluaciones</h3><div id="history" class="empty">Todavía no has completado ningún examen. ¡Tu primer intento te espera!</div></div>
+  <div class="card" style="margin-top:15px"><h3>Temas que incluye el material</h3><div class="topic-list"><span class="topic">Biología celular</span><span class="topic">Histología</span><span class="topic">Homeostasis</span><span class="topic">Potencial de membrana</span><span class="topic">Equilibrio ácido-base</span><span class="topic">Ósmosis</span></div></div>
+</section>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const questions=[
+{topic:"Célula",q:"¿Cuál es la característica que permite distinguir principalmente una célula eucariota de una procariota?",o:["La presencia de membrana plasmática","La presencia de un núcleo definido","La capacidad de sintetizar proteínas","La presencia de material genético"],a:1,e:"La célula eucariota posee un núcleo delimitado por una envoltura nuclear que contiene el ADN. La procariota carece de núcleo definido y presenta su material genético en el nucleoide.",page:"4"},
+{topic:"Membrana plasmática",q:"¿Qué característica de la membrana plasmática permite regular el intercambio de sustancias?",o:["Su permeabilidad selectiva","Su capacidad de almacenar ADN","Su composición exclusivamente proteica","Su ausencia de lípidos"],a:0,e:"La membrana plasmática es una bicapa lipídica con proteínas que regula el paso de sustancias entre el medio intracelular y extracelular.",page:"10"},
+{topic:"Orgánulos",q:"Una célula presenta una alteración que impide modificar y empaquetar adecuadamente proteínas destinadas a su secreción. ¿Qué orgánulo está afectado?",o:["Mitocondria","Lisosoma","Aparato de Golgi","Nucléolo"],a:2,e:"El aparato de Golgi modifica, clasifica y empaqueta proteínas y lípidos procedentes del retículo endoplasmático para distribuirlos.",page:"8"},
+{topic:"Tejido epitelial",q:"En una biopsia se observa un tejido con células estrechamente unidas, poca matriz extracelular y ausencia de vasos sanguíneos propios. ¿Qué tejido es?",o:["Conjuntivo","Muscular","Nervioso","Epitelial"],a:3,e:"El tejido epitelial tiene células muy unidas, escasa matriz extracelular, membrana basal y es avascular. Recibe nutrientes por difusión desde el tejido conjuntivo.",page:"13"},
+{topic:"Tejido conjuntivo",q:"¿Qué células participan directamente en la producción de fibras y sustancia fundamental de la matriz extracelular?",o:["Fibroblastos","Neuronas","Eritrocitos","Adipocitos"],a:0,e:"Los fibroblastos son células fundamentales del tejido conjuntivo y producen fibras y sustancia fundamental de la matriz extracelular.",page:"16"},
+{topic:"Tejido muscular",q:"En una muestra histológica se observan células fusiformes, con un solo núcleo y sin estriaciones. ¿A qué tejido corresponden?",o:["Muscular cardíaco","Muscular liso","Muscular esquelético","Tejido nervioso"],a:1,e:"El músculo liso presenta células fusiformes, un núcleo y ausencia de estriaciones. Se encuentra en las paredes de órganos internos y vasos sanguíneos.",page:"19"},
+{topic:"Tejido nervioso",q:"¿Qué estructura neuronal conduce principalmente el impulso nervioso desde el soma hacia otras células?",o:["Dendritas","Núcleo","Axón","Cuerpo celular"],a:2,e:"El axón conduce el impulso nervioso desde el cuerpo celular hacia otras neuronas, músculos o glándulas. Las dendritas reciben señales.",page:"20–21"},
+{topic:"Homeostasis",q:"Cuando la temperatura corporal aumenta, ¿qué estructura integra información térmica y coordina respuestas como la sudoración?",o:["Hipotálamo","Cerebelo","Médula ósea","Páncreas"],a:0,e:"El hipotálamo integra información térmica y coordina respuestas como sudoración y vasodilatación para favorecer la pérdida de calor.",page:"31–32"},
+{topic:"Retroalimentación",q:"Cuando aumenta la presión arterial, los barorreceptores detectan el cambio y se activa una respuesta que disminuye la frecuencia cardíaca. ¿Qué mecanismo representa?",o:["Retroalimentación positiva","Difusión facilitada","Ósmosis","Retroalimentación negativa"],a:3,e:"La retroalimentación negativa contrarresta el cambio inicial y devuelve la variable hacia su intervalo de referencia.",page:"34"},
+{topic:"Ósmosis",q:"Dos soluciones están separadas por una membrana selectivamente permeable al agua. ¿Cómo se define el movimiento osmótico?",o:["Movimiento de proteínas hacia el núcleo","Movimiento de agua a través de una membrana selectiva","Movimiento de solutos mediante ATP exclusivamente","Movimiento de agua sin relación con los solutos"],a:1,e:"La ósmosis es el movimiento de agua a través de una membrana selectivamente permeable, condicionado por las diferencias de concentración de solutos.",page:"39"}
+];
+const cards=[
+["¿Qué es la célula?","Es la unidad anatómica y funcional de los seres vivos."],
+["¿Qué diferencia a una célula eucariota?","Tiene un núcleo definido que contiene el ADN."],
+["¿Qué función cumple la membrana plasmática?","Delimita la célula y regula selectivamente el intercambio de sustancias."],
+["¿Qué hace el retículo endoplasmático rugoso?","Participa en la síntesis de proteínas gracias a sus ribosomas."],
+["¿Qué función tiene el aparato de Golgi?","Modifica, empaqueta y distribuye proteínas y lípidos."],
+["¿Qué caracteriza al tejido epitelial?","Células estrechamente unidas, poca matriz extracelular y avascularidad."],
+["¿Qué producen los fibroblastos?","Fibras y sustancia fundamental de la matriz extracelular."],
+["¿Dónde se encuentra el músculo liso?","En paredes de órganos internos, como intestino y vasos sanguíneos."],
+["¿Qué reciben las dendritas?","Señales procedentes de otras células."],
+["¿Qué hace el axón?","Conduce impulsos desde el soma hacia otras células."],
+["¿Qué es la homeostasis?","Mantenimiento de variables internas dentro de rangos compatibles con la vida."],
+["¿Cuáles son los componentes del control homeostático?","Receptor, centro de control y efector."]
+];
+let qi=0,answers={},checked={},finished=false,ci=0,flipped=false,history=JSON.parse(localStorage.getItem("medstudyHistory")||"[]"),uploaded=[];
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));const names={home:"¡Hola, estudiante! 👋",library:"Biblioteca médica",quiz:"Simulador de exámenes",cards:"Tarjetas de estudio",progress:"Mi progreso académico"};document.getElementById("pageTitle").textContent=names[id];if(id==="quiz")renderQuiz();if(id==="progress")renderProgress();if(id==="cards")renderCard();}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function startQuiz(){qi=0;answers={};checked={};finished=false;showPage("quiz")}
+function renderQuiz(){const nums=document.getElementById("qnums");nums.innerHTML=questions.map((q,i)=>`<button class="qnum ${qi===i?"current":""} ${checked[i]?"done":""}" onclick="goQ(${i})">${i+1}</button>`).join("");const q=questions[qi],area=document.getElementById("questionArea");if(finished){const score=questions.filter((q,i)=>answers[i]===q.a).length;area.innerHTML=`<div class="result">${score*10}%</div><h2 style="text-align:center">¡Cuestionario completado!</h2><p class="muted" style="text-align:center">${score} correctas · ${10-score} incorrectas</p><div class="progress"><span style="width:${score*10}%"></span></div><h3>Preguntas por corregir</h3>${questions.map((q,i)=>`<button class="option" onclick="finished=false;qi=${i};renderQuiz()"><span class="letter">${i+1}</span><span>${q.topic} — ${answers[i]===q.a?"Correcta":"Revisar explicación"}</span></button>`).join("")}<div class="quiz-actions"><button class="btn outline" onclick="startQuiz()">Rehacer las 10</button><button class="btn" onclick="showPage('progress')">Ver mi progreso</button></div>`;return}
+area.innerHTML=`<div class="qmeta"><span class="pill">${q.topic}</span><span class="muted">Pregunta ${qi+1} · Opción múltiple</span></div><h2>${q.q}</h2>${q.o.map((o,i)=>`<button class="option ${answers[qi]===i?"selected":""} ${checked[qi]&&i===q.a?"correct":""} ${checked[qi]&&answers[qi]===i&&i!==q.a?"wrong":""}" ${checked[qi]?"disabled":""} onclick="choose(${i})"><span class="letter">${"ABCD"[i]}</span><span>${o}</span>${checked[qi]&&i===q.a?"✓ Correcta":""}</button>`).join("")}${checked[qi]?`<div class="explain"><strong>${answers[qi]===q.a?"✓ ¡Correcto!":"✕ Incorrecto — respuesta correcta: "+ "ABCD"[q.a]}</strong>${q.e}<p class="muted" style="font-size:12px;margin-bottom:0">Referencia: Semana 1, diapositiva ${q.page}.</p></div>`:""}<div class="quiz-actions"><button class="btn outline" ${qi===0?"disabled":""} onclick="goQ(${qi-1})">← Anterior</button>${checked[qi]?`<button class="btn" onclick="nextQ()">${qi===9?"Ver resultados":"Siguiente →"}</button>`:`<button class="btn" ${answers[qi]===undefined?"disabled":""} onclick="checkAnswer()">Comprobar respuesta</button>`}</div><p class="muted" style="font-size:12px;text-align:center">${Object.keys(checked).length}/10 contestadas · ${Math.round(Object.keys(checked).length*10)}% completo</p>`}
+function choose(i){if(checked[qi])return;answers[qi]=i;renderQuiz()}
+function checkAnswer(){if(answers[qi]===undefined)return;checked[qi]=true;renderQuiz()}
+function goQ(i){qi=i;renderQuiz()}
+function nextQ(){if(qi<9){qi++;renderQuiz()}else{finished=true;const score=questions.filter((q,i)=>answers[i]===q.a).length;history.push({date:new Date().toLocaleDateString("es-PE"),score,correct:score,wrong:10-score});localStorage.setItem("medstudyHistory",JSON.stringify(history));renderQuiz();updateStats()}}
+function renderCard(){document.getElementById("cardCounter").textContent=`Tarjeta ${ci+1} de ${cards.length}`;document.getElementById("cardText").className=flipped?"back":"front";document.getElementById("cardText").textContent=flipped?cards[ci][1]:cards[ci][0];document.getElementById("flashcard").style.background=flipped?"linear-gradient(145deg,#f0faf5,#fff)":"linear-gradient(145deg,#fff,#f3f1ff)"}
+function flipCard(){flipped=!flipped;renderCard()}function nextCard(){ci=(ci+1)%cards.length;flipped=false;renderCard()}function prevCard(){ci=(ci+cards.length-1)%cards.length;flipped=false;renderCard()}function rateCard(known){toast(known?"¡Tarjeta dominada!":"La incluiremos en tu próximo repaso.");nextCard()}
+let sourceItems=[{kind:"Archivo",name:"Semana 1 · Célula, tejido y homeostasis",detail:"Material de demostración"}];
+document.getElementById("fileInput").addEventListener("change",e=>{const files=[...e.target.files].slice(0,5);for(const f of files)sourceItems.push({kind:"Archivo",name:f.name,detail:`${(f.size/1024/1024).toFixed(2)} MB · añadido a esta sesión`});renderSources();e.target.value=""});
+document.querySelectorAll(".source-tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".source-tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".source-panel").forEach(x=>x.hidden=true);document.getElementById("source"+b.dataset.source[0].toUpperCase()+b.dataset.source.slice(1)).hidden=false}));
+document.getElementById("studyText").addEventListener("input",e=>document.getElementById("textCount").textContent=e.target.value.length.toLocaleString("es-PE")+" / 20 000 caracteres");
+document.querySelectorAll("#questionCount .choice").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("#questionCount .choice").forEach(x=>x.classList.toggle("active",x===b));document.getElementById("summaryCount").textContent=b.dataset.count}));
+function addTextSource(){const v=document.getElementById("studyText").value.trim();if(!v){toast("Pega primero tus apuntes.");return}sourceItems.push({kind:"Texto",name:"Apuntes personalizados",detail:v.length+" caracteres"});document.getElementById("studyText").value="";document.getElementById("textCount").textContent="0 / 20 000 caracteres";renderSources();toast("Texto añadido a tus materiales.")}
+function addVideoSource(){const v=document.getElementById("youtubeUrl").value.trim();if(!/^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(v)){toast("Introduce un enlace válido de YouTube.");return}sourceItems.push({kind:"Video",name:"Video de YouTube",detail:v});document.getElementById("youtubeUrl").value="";renderSources();toast("Video añadido. Se requiere transcripción para generar preguntas.")}
+function renderSources(){const list=document.getElementById("fileList");list.innerHTML=sourceItems.map((f,i)=>`<div class="file-row"><span>📄 &nbsp; ${escapeHtml(f.name)}<br><small class="muted">${escapeHtml(f.kind)} · ${escapeHtml(f.detail)}</small></span>${i===0?'<span class="pill">Base</span>':`<button class="remove-file" onclick="removeSource(${i})">Quitar</button>`}</div>`).join("");document.getElementById("fileCount").textContent=sourceItems.length+" materiales";document.getElementById("statFiles").textContent=sourceItems.length;document.getElementById("selectedSources").innerHTML=sourceItems.map(f=>`<span class="source-chip">✓ ${escapeHtml(f.name)}</span>`).join("");document.getElementById("summaryOrigin").textContent=sourceItems.length+" material(es)"}
+function removeSource(i){sourceItems.splice(i,1);renderSources()}
+function buildQuestionnaire(){const selected=[...document.querySelectorAll(".type-option input:checked")];if(!selected.length){toast("Selecciona al menos un tipo de pregunta.");return}const course=document.getElementById("customCourse").value.trim()||document.getElementById("courseSelect").value;document.getElementById("summaryCourse").textContent=course;document.getElementById("summaryDifficulty").textContent=document.getElementById("difficulty").selectedOptions[0].textContent.split(" — ")[0];document.getElementById("summaryTypes").textContent=selected.map(x=>({multiple:"Opción múltiple",truefalse:"Verdadero/Falso",short:"Respuesta corta",blank:"Completar espacio",clinical:"Casos clínicos",matching:"Relacionar"}[x.value])).join(", ");if(sourceItems.length===0){toast("Añade al menos un material.");return}toast("Configuración guardada. Abriendo el simulador de demostración.");startQuiz()}
+document.getElementById("courseSelect").addEventListener("change",e=>document.getElementById("summaryCourse").textContent=e.target.value);
+document.getElementById("quizLanguage").addEventListener("change",e=>document.getElementById("summaryLanguage")&&(document.getElementById("summaryLanguage").textContent=e.target.value));
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderProgress(){document.getElementById("pExams").textContent=history.length;document.getElementById("pCorrect").textContent=history.reduce((a,b)=>a+b.correct,0);document.getElementById("pWrong").textContent=history.reduce((a,b)=>a+b.wrong,0);document.getElementById("pBest").textContent=(history.length?Math.max(...history.map(h=>h.score*10)):0)+"%";document.getElementById("history").innerHTML=history.length?history.slice().reverse().map((h,i)=>`<div class="file-row"><span><b>Evaluación ${history.length-i}</b><br><small class="muted">${h.date} · ${h.correct}/10 correctas</small></span><span class="pill">${h.score*10}%</span></div>`).join(""):"Todavía no has completado ningún examen. ¡Tu primer intento te espera!"}
+function updateStats(){document.getElementById("statExams").textContent=history.length;document.getElementById("statCorrect").textContent=history.reduce((a,b)=>a+b.correct,0);renderProgress()}
+function toast(s){const t=document.getElementById("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",2200)}
+renderQuiz();renderCard();updateStats();
+</script>
+<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }</script>
+</body></html>

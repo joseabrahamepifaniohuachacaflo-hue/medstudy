@@ -1,0 +1,25 @@
+# MedStudy — publicación web
+
+Este paquete contiene una versión web instalable (PWA) de MedStudy.
+
+## Publicarla gratis con GitHub Pages
+1. Crea o inicia sesión en https://github.com
+2. Crea un repositorio nuevo llamado `medstudy` (puede ser público).
+3. Sube **todos los archivos** de esta carpeta a la raíz del repositorio.
+4. En el repositorio abre Settings → Pages.
+5. En “Build and deployment”, selecciona “Deploy from a branch”.
+6. Elige la rama `main` y la carpeta `/ (root)`, y guarda.
+7. GitHub mostrará una dirección web similar a `https://TU-USUARIO.github.io/medstudy/`.
+
+## Importante
+- La publicación necesita internet y una cuenta de hosting. Este paquete no crea ni registra por sí solo una dirección pública.
+- La PWA puede instalarse en dispositivos compatibles y guarda la interfaz básica para abrirla sin conexión después de visitarla.
+- El progreso actual usa almacenamiento local del navegador; no se sincroniza entre dispositivos.
+- Los documentos añadidos desde la interfaz no se suben a una nube en esta versión.
+- Para sincronizar cuentas, archivos y resultados entre celular, tablet y laptop se necesita añadir autenticación, base de datos y almacenamiento en la nube.
+- No se puede garantizar que un servicio gratuito o un dominio permanezca disponible durante 10 años. Para una plataforma de larga duración conviene mantener copias de seguridad y un dominio propio renovable.
+
+## Base de datos y almacenamiento privado
+El archivo `supabase_schema.sql` crea tablas iniciales para materiales, cuestionarios, preguntas, intentos y tarjetas, con políticas RLS por usuario y un bucket privado para archivos.
+Ejecuta el SQL en Supabase > SQL Editor después de crear un proyecto.
+Este esquema crea la estructura de almacenamiento, pero la aplicación actual todavía debe conectarse a Supabase (autenticación, carga/descarga y sincronización). No subas claves secretas al HTML ni las compartas en el chat.
