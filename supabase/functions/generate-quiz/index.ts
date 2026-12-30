@@ -217,7 +217,7 @@ REGLAS DE CALIDAD:
       .flatMap((item: any) => item.content || [])
       .filter((part: any) => part.type === "output_text")
       .map((part: any) => part.text)
-      .join("\\n");
+      .join("\n");
 
     if (!outputText) return json({ error: "La IA no devolvió un cuestionario. Prueba con otro documento o reduce la cantidad." }, 502);
 
