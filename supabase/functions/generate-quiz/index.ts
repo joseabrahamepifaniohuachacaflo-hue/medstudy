@@ -1,4 +1,4 @@
-import { createSupabaseContext } from "npm:@supabase/server@1";
+import { createClient } from "npm:@supabase/supabase-js@2";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -85,13 +85,32 @@ Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return json({ error: "Método no permitido." }, 405);
 
   try {
-    const { data: ctx, error: authError } = await createSupabaseContext(req, { auth: "user" });
-    if (authError || !ctx?.userClaims?.sub) {
-      return json({ error: "Inicia sesión nuevamente para generar el cuestionario." }, 401);
+    // Authenticate the caller with their Supabase user access token.
+    // The gateway's legacy JWT check is disabled in the dashboard; user auth
+    // remains mandatory here and RLS is enforced by using the anon/publishable key.
+    const authorization = req.headers.get("Authorization") || "";
+    const accessToken = authorization.replace(/^Bearer\\s+/i, "").trim();
+    if (!accessToken) return json({ error: "Falta el token de sesión. Cierra e inicia sesión nuevamente en MedStudy." }, 401);
+
+    const supabaseUrl = Deno.env.get("SUPABASE_URL");
+    const supabaseKey = Deno.env.get("SUPABASE_ANON_KEY") || Deno.env.get("SUPABASE_PUBLISHABLE_KEY");
+    if (!supabaseUrl || !supabaseKey) {
+      return json({ error: "Falta la configuración interna de Supabase (SUPABASE_URL / SUPABASE_ANON_KEY)." }, 503);
     }
 
+    const supabase = createClient(supabaseUrl, supabaseKey, {
+      global: { headers: { Authorization: "Bearer " + accessToken } },
+      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+    });
+
+    const { data: userData, error: userError } = await supabase.auth.getUser(accessToken);
+    if (userError || !userData?.user?.id) {
+      return json({ error: "La sesión de MedStudy no es válida o ha caducado. Cierra sesión y vuelve a entrar." }, 401);
+    }
+
+    const userId = userData.user.id;
     const openAiKey = Deno.env.get("OPENAI_API_KEY");
-    if (!openAiKey) return json({ error: "Falta configurar OPENAI_API_KEY en los secretos de Supabase." }, 503);
+    if (!openAiKey) return json({ error: "Falta configurar OPENAI_API_KEY en Supabase → Edge Functions → Secrets." }, 503);
 
     const body = await req.json();
     const materialId = String(body.material_id || "");
@@ -109,8 +128,6 @@ Deno.serve(async (req: Request) => {
       return json({ error: "Por ahora están disponibles opción múltiple, verdadero/falso y casos clínicos. Desmarca los formatos que figuran como próximos." }, 400);
     }
 
-    const supabase = ctx.supabase;
-    const userId = ctx.userClaims.sub;
     const { data: material, error: materialError } = await supabase
       .from("study_materials")
       .select("id,user_id,title,source_type,storage_path,mime_type,size_bytes,text_content,course")
