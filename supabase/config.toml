@@ -1,4 +1,5 @@
 project_id = "cywpojyhsbfzrcsfpybk"
 
 [functions.generate-quiz]
-verify_jwt = true
+# La función valida el JWT del estudiante mediante @supabase/server.
+verify_jwt = false
