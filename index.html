@@ -26,6 +26,22 @@
     <button data-page="cards">▧ &nbsp; Tarjetas</button>
     <button data-page="progress">◫ &nbsp; Mi progreso</button>
   </nav></div>
+  <div class="card" style="padding:13px;box-shadow:none">
+    <b style="font-size:13px">☁️ Mi cuenta y nube</b>
+    <p id="cloudStatus" class="small muted" style="margin:7px 0">Conecta tu cuenta para sincronizar materiales.</p>
+    <div id="authLoggedOut">
+      <label class="field-label" for="authEmail" style="margin-top:10px">Correo electrónico</label>
+      <input id="authEmail" class="text-input" type="email" autocomplete="email" placeholder="tu correo">
+      <label class="field-label" for="authPassword">Contraseña</label>
+      <input id="authPassword" class="text-input" type="password" autocomplete="current-password" placeholder="Mínimo 8 caracteres">
+      <button class="btn" style="width:100%;margin-top:10px" onclick="signInMedStudy()">Iniciar sesión</button>
+      <button class="btn outline" style="width:100%;margin-top:7px" onclick="signUpMedStudy()">Crear cuenta</button>
+    </div>
+    <div id="authLoggedIn" hidden>
+      <div id="authUserEmail" class="small" style="overflow-wrap:anywhere"></div>
+      <button class="btn outline" style="width:100%;margin-top:10px" onclick="signOutMedStudy()">Cerrar sesión</button>
+    </div>
+  </div>
   <div class="side-note"><b>Tu objetivo</b><br>Aprender medicina comprendiendo los mecanismos, no solo memorizando respuestas.</div>
 </aside>
 <main class="main">
@@ -65,7 +81,7 @@
           <div id="fileList" class="file-list"><div class="file-row"><span>📊 &nbsp; Semana 1. Célula, tejido, homeostasis.pptx<br><small class="muted">Morfología y Fisiología Clínica · material inicial</small></span><span class="pill">Añadido</span></div></div>
           <label class="dropzone" for="fileInput"><span style="font-size:28px">⇧</span><b>Añadir otros archivos</b><span>Arrastra y suelta aquí o haz clic para buscar</span><small>PDF, PPT, PPTX, DOC, DOCX, TXT, JPG, PNG, WebP · Máximo 5 archivos por selección</small></label>
           <input id="fileInput" type="file" multiple accept=".pdf,.ppt,.pptx,.doc,.docx,.txt,.jpg,.jpeg,.png,.webp">
-          <p class="muted small">Los archivos se agregan a esta sesión del navegador. Para convertir su contenido en preguntas automáticamente será necesario activar el servicio de IA.</p>
+          <p class="muted small">Con una cuenta iniciada, los archivos se guardan en tu espacio privado de Supabase. La generación automática de preguntas mediante IA se añadirá en una fase posterior.</p>
         </div>
         <div id="sourceText" class="source-panel" hidden>
           <label class="field-label" for="studyText">Pega aquí tus apuntes, resumen o texto de clase</label>
@@ -152,6 +168,8 @@
 </main>
 </div>
 <div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
 <script>
 const questions=[
 {topic:"Célula",q:"¿Cuál es la característica que permite distinguir principalmente una célula eucariota de una procariota?",o:["La presencia de membrana plasmática","La presencia de un núcleo definido","La capacidad de sintetizar proteínas","La presencia de material genético"],a:1,e:"La célula eucariota posee un núcleo delimitado por una envoltura nuclear que contiene el ADN. La procariota carece de núcleo definido y presenta su material genético en el nucleoide.",page:"4"},
@@ -192,11 +210,11 @@ function nextQ(){if(qi<9){qi++;renderQuiz()}else{finished=true;const score=quest
 function renderCard(){document.getElementById("cardCounter").textContent=`Tarjeta ${ci+1} de ${cards.length}`;document.getElementById("cardText").className=flipped?"back":"front";document.getElementById("cardText").textContent=flipped?cards[ci][1]:cards[ci][0];document.getElementById("flashcard").style.background=flipped?"linear-gradient(145deg,#f0faf5,#fff)":"linear-gradient(145deg,#fff,#f3f1ff)"}
 function flipCard(){flipped=!flipped;renderCard()}function nextCard(){ci=(ci+1)%cards.length;flipped=false;renderCard()}function prevCard(){ci=(ci+cards.length-1)%cards.length;flipped=false;renderCard()}function rateCard(known){toast(known?"¡Tarjeta dominada!":"La incluiremos en tu próximo repaso.");nextCard()}
 let sourceItems=[{kind:"Archivo",name:"Semana 1 · Célula, tejido y homeostasis",detail:"Material de demostración"}];
-document.getElementById("fileInput").addEventListener("change",e=>{const files=[...e.target.files].slice(0,5);for(const f of files)sourceItems.push({kind:"Archivo",name:f.name,detail:`${(f.size/1024/1024).toFixed(2)} MB · añadido a esta sesión`});renderSources();e.target.value=""});
+document.getElementById("fileInput").addEventListener("change",async e=>{const files=[...e.target.files].slice(0,5);for(const f of files){if(f.size>20*1024*1024){toast(`${f.name}: supera el límite de 20 MB.`);continue}if(!medStudyClient||!medStudyUser){sourceItems.push({kind:"Archivo local",name:f.name,detail:`${(f.size/1024/1024).toFixed(2)} MB · no sincronizado; inicia sesión para subirlo`});renderSources();continue}try{toast(`Subiendo ${f.name}…`);const safe=f.name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g,"_");const path=`${medStudyUser.id}/${crypto.randomUUID()}_${safe}`;const {error:upErr}=await medStudyClient.storage.from("medical-materials").upload(path,f,{contentType:f.type||"application/octet-stream",upsert:false});if(upErr)throw upErr;const {error:dbErr}=await medStudyClient.from("study_materials").insert({user_id:medStudyUser.id,title:f.name,source_type:"file",storage_path:path,mime_type:f.type||null,size_bytes:f.size,course:document.getElementById("courseSelect").value});if(dbErr){await medStudyClient.storage.from("medical-materials").remove([path]);throw dbErr}sourceItems.push({kind:"Archivo en la nube",name:f.name,detail:`${(f.size/1024/1024).toFixed(2)} MB · guardado en tu cuenta`,cloud:true});renderSources();toast(`${f.name} guardado en la nube.`)}catch(err){console.error(err);toast(`No se pudo subir ${f.name}: ${err.message||"error de conexión"}`)}}e.target.value=""});
 document.querySelectorAll(".source-tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".source-tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".source-panel").forEach(x=>x.hidden=true);document.getElementById("source"+b.dataset.source[0].toUpperCase()+b.dataset.source.slice(1)).hidden=false}));
 document.getElementById("studyText").addEventListener("input",e=>document.getElementById("textCount").textContent=e.target.value.length.toLocaleString("es-PE")+" / 20 000 caracteres");
 document.querySelectorAll("#questionCount .choice").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("#questionCount .choice").forEach(x=>x.classList.toggle("active",x===b));document.getElementById("summaryCount").textContent=b.dataset.count}));
-function addTextSource(){const v=document.getElementById("studyText").value.trim();if(!v){toast("Pega primero tus apuntes.");return}sourceItems.push({kind:"Texto",name:"Apuntes personalizados",detail:v.length+" caracteres"});document.getElementById("studyText").value="";document.getElementById("textCount").textContent="0 / 20 000 caracteres";renderSources();toast("Texto añadido a tus materiales.")}
+async function addTextSource(){const v=document.getElementById("studyText").value.trim();if(!v){toast("Pega primero tus apuntes.");return}const item={kind:"Texto local",name:"Apuntes personalizados",detail:v.length+" caracteres · solo en esta sesión"};if(medStudyClient&&medStudyUser){const {error}=await medStudyClient.from("study_materials").insert({user_id:medStudyUser.id,title:"Apuntes personalizados",source_type:"text",text_content:v,course:document.getElementById("courseSelect").value});if(error){toast("No se pudieron guardar los apuntes: "+error.message);return}item.kind="Texto en la nube";item.detail=v.length+" caracteres · guardado en tu cuenta";item.cloud=true}sourceItems.push(item);document.getElementById("studyText").value="";document.getElementById("textCount").textContent="0 / 20 000 caracteres";renderSources();toast(medStudyUser?"Apuntes guardados en la nube.":"Apuntes añadidos localmente. Inicia sesión para sincronizarlos.")}
 function addVideoSource(){const v=document.getElementById("youtubeUrl").value.trim();if(!/^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(v)){toast("Introduce un enlace válido de YouTube.");return}sourceItems.push({kind:"Video",name:"Video de YouTube",detail:v});document.getElementById("youtubeUrl").value="";renderSources();toast("Video añadido. Se requiere transcripción para generar preguntas.")}
 function renderSources(){const list=document.getElementById("fileList");list.innerHTML=sourceItems.map((f,i)=>`<div class="file-row"><span>📄 &nbsp; ${escapeHtml(f.name)}<br><small class="muted">${escapeHtml(f.kind)} · ${escapeHtml(f.detail)}</small></span>${i===0?'<span class="pill">Base</span>':`<button class="remove-file" onclick="removeSource(${i})">Quitar</button>`}</div>`).join("");document.getElementById("fileCount").textContent=sourceItems.length+" materiales";document.getElementById("statFiles").textContent=sourceItems.length;document.getElementById("selectedSources").innerHTML=sourceItems.map(f=>`<span class="source-chip">✓ ${escapeHtml(f.name)}</span>`).join("");document.getElementById("summaryOrigin").textContent=sourceItems.length+" material(es)"}
 function removeSource(i){sourceItems.splice(i,1);renderSources()}
@@ -207,6 +225,29 @@ function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;","
 function renderProgress(){document.getElementById("pExams").textContent=history.length;document.getElementById("pCorrect").textContent=history.reduce((a,b)=>a+b.correct,0);document.getElementById("pWrong").textContent=history.reduce((a,b)=>a+b.wrong,0);document.getElementById("pBest").textContent=(history.length?Math.max(...history.map(h=>h.score*10)):0)+"%";document.getElementById("history").innerHTML=history.length?history.slice().reverse().map((h,i)=>`<div class="file-row"><span><b>Evaluación ${history.length-i}</b><br><small class="muted">${h.date} · ${h.correct}/10 correctas</small></span><span class="pill">${h.score*10}%</span></div>`).join(""):"Todavía no has completado ningún examen. ¡Tu primer intento te espera!"}
 function updateStats(){document.getElementById("statExams").textContent=history.length;document.getElementById("statCorrect").textContent=history.reduce((a,b)=>a+b.correct,0);renderProgress()}
 function toast(s){const t=document.getElementById("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",2200)}
+// Supabase: autenticación y biblioteca privada en la nube.
+let medStudyClient=null,medStudyUser=null;
+function setCloudStatus(message){const el=document.getElementById("cloudStatus");if(el)el.textContent=message}
+function initMedStudyCloud(){
+  const cfg=window.MEDSTUDY_SUPABASE_CONFIG||{};
+  if(!cfg.url||!cfg.anonKey||cfg.url.includes("PEGA_AQUI")||cfg.anonKey.includes("PEGA_AQUI")){setCloudStatus("Falta configurar Project URL y Publishable key en supabase-config.js.");return}
+  if(!window.supabase?.createClient){setCloudStatus("No se pudo cargar la biblioteca de conexión. Revisa tu internet.");return}
+  medStudyClient=window.supabase.createClient(cfg.url,cfg.anonKey);
+  medStudyClient.auth.getSession().then(({data,error})=>{if(error)throw error;applyMedStudySession(data.session)}).catch(err=>setCloudStatus("Error de sesión: "+err.message));
+  medStudyClient.auth.onAuthStateChange((_event,session)=>applyMedStudySession(session));
+}
+function applyMedStudySession(session){
+  medStudyUser=session?.user||null;
+  document.getElementById("authLoggedOut").hidden=!!medStudyUser;
+  document.getElementById("authLoggedIn").hidden=!medStudyUser;
+  if(medStudyUser){document.getElementById("authUserEmail").textContent=medStudyUser.email||"Cuenta conectada";setCloudStatus("Sesión iniciada. Tus nuevos materiales se guardarán en la nube.");loadCloudMaterials();}
+  else setCloudStatus("Inicia sesión para guardar materiales y acceder desde otros dispositivos.");
+}
+async function signInMedStudy(){if(!medStudyClient){toast("Configura primero supabase-config.js.");return}const email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value;if(!email||!password){toast("Escribe tu correo y contraseña.");return}const {error}=await medStudyClient.auth.signInWithPassword({email,password});if(error)toast("No se pudo iniciar sesión: "+error.message);else toast("Sesión iniciada.")}
+async function signUpMedStudy(){if(!medStudyClient){toast("Configura primero supabase-config.js.");return}const email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value;if(!email||password.length<8){toast("Escribe un correo válido y una contraseña de al menos 8 caracteres.");return}const {data,error}=await medStudyClient.auth.signUp({email,password});if(error)toast("No se pudo crear la cuenta: "+error.message);else if(!data.session)toast("Cuenta creada. Revisa tu correo para confirmar el registro.");else toast("Cuenta creada e iniciada.")}
+async function signOutMedStudy(){if(medStudyClient){const {error}=await medStudyClient.auth.signOut();if(error)toast("No se pudo cerrar sesión: "+error.message);else toast("Sesión cerrada.")}}
+async function loadCloudMaterials(){if(!medStudyClient||!medStudyUser)return;const {data,error}=await medStudyClient.from("study_materials").select("id,title,source_type,storage_path,mime_type,size_bytes,created_at,course").eq("user_id",medStudyUser.id).order("created_at",{ascending:false}).limit(100);if(error){console.error(error);setCloudStatus("Sesión iniciada; no se pudo cargar la biblioteca: "+error.message);return}const cloudItems=(data||[]).map(m=>({kind:m.source_type==="text"?"Texto en la nube":"Archivo en la nube",name:m.title,detail:m.course||"Guardado en tu cuenta",cloud:true,materialId:m.id,storagePath:m.storage_path}));const localOnly=sourceItems.filter(x=>!x.cloud);sourceItems=[...cloudItems,...localOnly];renderSources();setCloudStatus(`${medStudyUser.email||"Cuenta"} · ${cloudItems.length} material(es) sincronizados.`)}
+initMedStudyCloud();
 renderQuiz();renderCard();updateStats();
 </script>
 <script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }</script>
