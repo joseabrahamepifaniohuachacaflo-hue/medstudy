@@ -25,7 +25,7 @@ La clave no se pone en `index.html`, `supabase-config.js` ni en GitHub. La nueva
 3. Nombra la función exactamente `generate-quiz`.
 4. Abre este archivo del repositorio y copia todo su contenido en el editor de Supabase:
    `supabase/functions/generate-quiz/index.ts`
-5. En las opciones de despliegue, desactiva la verificación JWT del gateway para esta función, de acuerdo con `supabase/config.toml` (`verify_jwt = false`). La función no queda abierta: valida dentro del código el JWT del usuario con `createSupabaseContext(req, { auth: 'user' })` y aplica RLS. No elimines esa validación del código.
+5. En las opciones de despliegue, desactiva **Verify JWT with legacy secret** para esta función. La función no queda abierta: el código exige `Authorization: Bearer <access_token>`, valida el token con `supabase.auth.getUser(accessToken)` y consulta Storage/Database con el token del usuario y la clave pública de Supabase, por lo que RLS sigue aplicándose.
 
 También puedes desplegarla con Supabase CLI desde la raíz del repositorio: inicia sesión con `supabase login`, vincula el proyecto con `supabase link --project-ref cywpojyhsbfzrcsfpybk` y ejecuta `supabase functions deploy generate-quiz`.
 
